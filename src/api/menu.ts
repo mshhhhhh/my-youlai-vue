@@ -36,7 +36,7 @@ const MenuAPI = {
    *
    * @returns 菜单下拉数据源
    */
-  // todo
+  // todo 这里是个自定义的OptionType
   getOptions(onlyParent?: boolean) {
     return request<any, OptionType[]>({
       url: `${MENU_BASE_URL}/options`,
