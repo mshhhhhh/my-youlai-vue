@@ -3,7 +3,7 @@
 </script>
 
 <template>
-  <div>2</div>
+  <div>dashboard</div>
 </template>
 
 <style scoped>

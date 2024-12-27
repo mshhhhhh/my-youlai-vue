@@ -2,7 +2,10 @@
 <script setup lang="ts">
 
 </script>
+
 <template>
-  <div class="app">
-  </div>
+<!--    <el-config-provider :locale="appStore.locale" >-->
+      <router-view />
+<!--    </el-config-provider>-->
+
 </template>

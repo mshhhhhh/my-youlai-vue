@@ -8,5 +8,12 @@
       "path": "./tsconfig.app.json"
     }
   ],
-  "include": ["src/**/*.d.ts"]
+  "include": [
+    "src/**/*.d.ts"
+  ],
+  "compilerOptions": {
+    "types": [
+      "vite/client"
+    ]
+  }
 }

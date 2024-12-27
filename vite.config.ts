@@ -21,16 +21,15 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       vueDevTools(),
       AutoImport({
         // 自动导入 Vue 相关函数，如：ref, reactive, toRef 等
-        imports: ['vue'],
-        eslintrc: {
-          enabled: true, // 是否自动生成 eslint 规则，建议生成之后设置 false
-          filepath: './.eslintrc-auto-import.json', // 指定自动导入函数 eslint 规则的文件
-        },
+        imports: ['vue', "@vueuse/core", "pinia", "vue-router","vue-i18n"],
+
         resolvers: [
-          // 自动导入 Element Plus 相关函数，如：ElMessage, ElMessageBox... (带样式)
           ElementPlusResolver(),
+
           // 自动导入图标组件
-          IconsResolver({}),
+          IconsResolver({
+            prefix: 'Icon',
+          }),
         ],
         vueTemplate: true, // 是否在 vue 模板中自动导入
         dts: path.resolve(pathSrc, 'types', 'auto-imports.d.ts'), // 指定自动导入函数TS类型声明文件路径
@@ -79,7 +78,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         // 代理 /dev-api 的请求
         [env.VITE_APP_BASE_API]: {
           changeOrigin: true,
-          // 代理目标地址：https://api.youlai.tech
           target: env.VITE_APP_API_URL,
           rewrite: (path) => path.replace(new RegExp("^" + env.VITE_APP_BASE_API), ""),
         },
