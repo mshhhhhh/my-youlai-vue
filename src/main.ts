@@ -6,7 +6,6 @@ import { setupPermission } from './permission'; // 假设 permission 放在 src/
 
 import App from './App.vue'
 import router from './router'
-// src/main.ts
 import 'virtual:svg-icons-register';
 
 const app = createApp(App)
