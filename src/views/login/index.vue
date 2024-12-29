@@ -1,12 +1,12 @@
 <template>
   <div class="login">
     <!-- 登录页头部 -->
-    <div class="login-header">
-      <div class="flex-y-center">
-        <el-switch inline-prompt active-icon="Moon" inactive-icon="Sunny" />
-<!--        <lang-select class="ml-2 cursor-pointer" />-->
-      </div>
-    </div>
+<!--    <div class="login-header">-->
+<!--      <div class="flex-y-center">-->
+<!--        <el-switch inline-prompt active-icon="Moon" inactive-icon="Sunny" />-->
+        <!--        <lang-select class="ml-2 cursor-pointer" />-->
+<!--      </div>-->
+<!--    </div>-->
 
     <!-- 登录页内容 -->
     <div class="login-form">
@@ -16,7 +16,7 @@
           <el-dropdown style="position: absolute; right: 0">
             <div class="cursor-pointer">
               <el-icon>
-<!--                <arrow-down />-->
+                <!--                <arrow-down />-->
               </el-icon>
             </div>
             <template #dropdown>
@@ -42,7 +42,7 @@
         <el-form-item prop="username">
           <div class="input-wrapper">
             <el-icon class="mx-2">
-<!--              <User />-->
+              <!--              <User />-->
             </el-icon>
             <el-input
               ref="username"
@@ -60,7 +60,7 @@
           <el-form-item prop="password">
             <div class="input-wrapper">
               <el-icon class="mx-2">
-<!--                <Lock />-->
+                <!--                <Lock />-->
               </el-icon>
               <el-input
                 v-model="loginData.password"
@@ -91,6 +91,7 @@
             />
 
             <el-image :src="captchaBase64" class="captcha-img" @click="getCaptcha" />
+            <!--            <el-image src="https://mushengh.oss-cn-beijing.aliyuncs.com/crops/binlocation/background.png"/>-->
           </div>
         </el-form-item>
 
