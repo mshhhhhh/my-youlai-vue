@@ -13,9 +13,7 @@ export function setupPermission() {
   router.beforeEach(async (to, from, next) => {
     NProgress.start()
     console.log('进度条strat')
-    // console.log(isLogin());
-    // setToken("123")
-    console.log(to.path)
+    console.log(to)
     if (isLogin()) {
       if (to.path === '/login') {
         // 如果已登录，跳转到首页
@@ -38,6 +36,7 @@ export function setupPermission() {
             next()
           }
         } else {
+          // 发现没有角色，尝试获取角色
           const permissionStore = usePermissionStore()
           try {
             await userStore.getUserInfo()
