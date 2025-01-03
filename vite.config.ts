@@ -75,9 +75,13 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     css: {
       // CSS 预处理器
       preprocessorOptions: {
-        //define global scss variable
+        // 定义全局 SCSS 变量
         scss: {
-          additionalData: `@use "@/styles/variables.scss" as *;`,
+          api: "modern-compiler",
+          additionalData: `
+          @use "@/styles/variables.scss" as *;
+          @use "element-plus/theme-chalk/src/index.scss" as *;
+          `,
         },
       },
     },

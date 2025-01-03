@@ -1,5 +1,5 @@
 import { store } from "@/store";
-import DictionaryAPI, { type DictVO, type DictData } from "@/api/system/dict";
+import DictionaryAPI, { type DictVO, type DictData } from "@/api/dict.ts";
 
 export const useDictStore = defineStore("dict", () => {
   const dictionary = useStorage<Record<string, DictData[]>>("dictionary", {});

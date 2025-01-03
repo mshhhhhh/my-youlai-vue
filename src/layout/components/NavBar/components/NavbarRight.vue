@@ -15,7 +15,7 @@
       <!--      <LangSelect />-->
 
       <!-- 消息通知 -->
-      <!--      <Notification />-->
+      <Notification />
     </template>
 
     <!-- 用户头像（个人中心、注销登录等） -->
