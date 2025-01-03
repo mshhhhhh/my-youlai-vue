@@ -1,64 +1,64 @@
 <template>
-  <el-drawer v-model="settingsVisible" size="300" :title="$t('settings.project')">
-    <el-divider>{{ $t("settings.theme") }}</el-divider>
+  <el-drawer v-model="settingsVisible" size="300" title="项目配置">
+    <el-divider>主题设置</el-divider>
 
     <div class="flex-center">
       <el-switch v-model="isDark" active-icon="Moon" inactive-icon="Sunny" @change="changeTheme" />
     </div>
 
-    <el-divider>{{ $t("settings.interface") }}</el-divider>
+    <el-divider>界面设置</el-divider>
 
     <div class="py-1 flex-x-between">
-      <span class="text-xs">{{ $t("settings.themeColor") }}</span>
+      <span class="text-xs">主题颜色</span>
       <ThemeColorPicker v-model="settingsStore.themeColor" @update:model-value="changeThemeColor" />
     </div>
 
     <div class="py-1 flex-x-between">
-      <span class="text-xs">{{ $t("settings.tagsView") }}</span>
+      <span class="text-xs">开启Tags-View</span>
       <el-switch v-model="settingsStore.tagsView" />
     </div>
 
     <div class="py-1 flex-x-between">
-      <span class="text-xs">{{ $t("settings.fixedHeader") }}</span>
+      <span class="text-xs">固定标头</span>
       <el-switch v-model="settingsStore.fixedHeader" />
     </div>
 
     <div class="py-1 flex-x-between">
-      <span class="text-xs">{{ $t("settings.sidebarLogo") }}</span>
+      <span class="text-xs">侧边栏Logo</span>
       <el-switch v-model="settingsStore.sidebarLogo" />
     </div>
 
     <div class="py-1 flex-x-between">
-      <span class="text-xs">{{ $t("settings.watermark") }}</span>
+      <span class="text-xs">开启水印</span>
       <el-switch v-model="settingsStore.watermarkEnabled" />
     </div>
 
-    <el-divider>{{ $t("settings.navigation") }}</el-divider>
+    <el-divider>导航设置</el-divider>
 
     <LayoutSelect v-model="settingsStore.layout" @update:model-value="changeLayout" />
   </el-drawer>
 </template>
 
 <script setup lang="ts">
-import { LayoutEnum } from "@/enums/LayoutEnum";
-import { ThemeEnum } from "@/enums/ThemeEnum";
+import { LayoutEnum } from '@/enums/LayoutEnum'
+import { ThemeEnum } from '@/enums/ThemeEnum'
 
-import { useSettingsStore, usePermissionStore, useAppStore } from "@/store";
+import { useSettingsStore, usePermissionStore, useAppStore } from '@/store'
 
-const route = useRoute();
-const appStore = useAppStore();
-const settingsStore = useSettingsStore();
-const permissionStore = usePermissionStore();
-const isDark = ref<boolean>(settingsStore.theme === ThemeEnum.DARK);
+const route = useRoute()
+const appStore = useAppStore()
+const settingsStore = useSettingsStore()
+const permissionStore = usePermissionStore()
+const isDark = ref<boolean>(settingsStore.theme === ThemeEnum.DARK)
 
 const settingsVisible = computed({
   get() {
-    return settingsStore.settingsVisible;
+    return settingsStore.settingsVisible
   },
   set() {
-    settingsStore.settingsVisible = false;
+    settingsStore.settingsVisible = false
   },
-});
+})
 
 /**
  *  切换主题颜色
@@ -66,7 +66,7 @@ const settingsVisible = computed({
  * @param color 颜色
  */
 function changeThemeColor(color: string) {
-  settingsStore.changeThemeColor(color);
+  settingsStore.changeThemeColor(color)
 }
 
 /**
@@ -75,9 +75,9 @@ function changeThemeColor(color: string) {
  * @param val 是否为暗黑模式
  */
 const changeTheme = (val: any) => {
-  isDark.value = val;
-  settingsStore.changeTheme(isDark.value ? ThemeEnum.DARK : ThemeEnum.LIGHT);
-};
+  isDark.value = val
+  settingsStore.changeTheme(isDark.value ? ThemeEnum.DARK : ThemeEnum.LIGHT)
+}
 
 /**
  * 切换布局
@@ -85,9 +85,9 @@ const changeTheme = (val: any) => {
  * @param layout 布局  LayoutEnum
  */
 function changeLayout(layout: string) {
-  settingsStore.changeLayout(layout);
+  settingsStore.changeLayout(layout)
   if (layout === LayoutEnum.MIX) {
-    route.name && againActiveTop(route.name as string);
+    route.name && againActiveTop(route.name as string)
   }
 }
 
@@ -97,9 +97,9 @@ function changeLayout(layout: string) {
  * @param routeName 路由名称
  */
 function againActiveTop(routeName: string) {
-  const parent = findOutermostParent(permissionStore.routes, routeName);
+  const parent = findOutermostParent(permissionStore.routes, routeName)
   if (appStore.activeTopMenuPath !== parent.path) {
-    appStore.activeTopMenu(parent.path);
+    appStore.activeTopMenu(parent.path)
   }
 }
 
@@ -110,31 +110,31 @@ function againActiveTop(routeName: string) {
  * @param findName 查找的名称
  */
 function findOutermostParent(tree: any[], findName: string) {
-  let parentMap: any = {};
+  let parentMap: any = {}
 
   function buildParentMap(node: any, parent: any) {
-    parentMap[node.name] = parent;
+    parentMap[node.name] = parent
 
     if (node.children) {
       for (let i = 0; i < node.children.length; i++) {
-        buildParentMap(node.children[i], node);
+        buildParentMap(node.children[i], node)
       }
     }
   }
 
   for (let i = 0; i < tree.length; i++) {
-    buildParentMap(tree[i], null);
+    buildParentMap(tree[i], null)
   }
 
-  let currentNode = parentMap[findName];
+  let currentNode = parentMap[findName]
   while (currentNode) {
     if (!parentMap[currentNode.name]) {
-      return currentNode;
+      return currentNode
     }
-    currentNode = parentMap[currentNode.name];
+    currentNode = parentMap[currentNode.name]
   }
 
-  return null;
+  return null
 }
 </script>
 

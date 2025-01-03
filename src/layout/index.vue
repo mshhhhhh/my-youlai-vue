@@ -8,7 +8,7 @@
     />
 
     <!-- 公用侧边栏 -->
-    <!--    <Sidebar class="sidebar-container" />-->
+    <Sidebar class="sidebar-container" />
 
     <!-- 左侧和顶部布局 -->
     <div :class="{ hasTagsView: showTagsView }" class="main-container">
@@ -16,7 +16,7 @@
         <NavBar v-if="layout === LayoutEnum.LEFT" />
       </div>
       <AppMain />
-      <!--      <Settings v-if="defaultSettings.showSettings" />-->
+      <Settings v-if="defaultSettings.showSettings" />
       <!-- 返回顶部 -->
       <!--      <el-backtop target=".app-main">-->
       <!--        <svg-icon icon-class="backtop" size="24px" />-->

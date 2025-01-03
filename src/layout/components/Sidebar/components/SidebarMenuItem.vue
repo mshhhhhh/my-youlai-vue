@@ -54,7 +54,7 @@ defineOptions({
 });
 
 import path from "path-browserify";
-import { RouteRecordRaw } from "vue-router";
+import { type RouteRecordRaw } from "vue-router";
 
 import { isExternal } from "@/utils";
 

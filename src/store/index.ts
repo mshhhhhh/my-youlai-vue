@@ -1,16 +1,17 @@
-import type { App } from "vue";
-import { createPinia } from "pinia";
+import type { App } from 'vue'
+import { createPinia } from 'pinia'
 
-const store = createPinia();
+const store = createPinia()
 
 // 全局注册 store
 export function setupStore(app: App<Element>) {
-  app.use(store);
+  app.use(store)
 }
 
-export * from "./modules/app";
-export * from "./modules/permission";
-export * from "./modules/settings.ts";
-export * from "./modules/user";
-export * from "./modules/dict.ts";
-export { store };
+export * from './modules/app'
+export * from './modules/permission'
+export * from './modules/settings.ts'
+export * from './modules/user'
+export * from './modules/dict.ts'
+export * from './modules/tags-view.ts'
+export { store }

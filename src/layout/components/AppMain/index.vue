@@ -1,6 +1,8 @@
 <template>
   <div class="app-main">
     <div class="a">123</div>
+    <div class="b">123</div>
+    <div class="b">123</div>
   </div>
   <!--  <section class="app-main" :style="{ height: appMainHeight }">-->
   <!--    <router-view>-->
@@ -41,4 +43,10 @@
   height: 500px;
   background-color: green;
 }
+
+.b {
+  height: 5000px;
+  background-color: red;
+}
+
 </style>

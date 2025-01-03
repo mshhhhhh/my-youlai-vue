@@ -1,17 +1,13 @@
 <template>
   <el-dropdown trigger="click">
     <div class="flex-center h100% p13px">
-      <img :src="userStore.userInfo.avatar" class="rounded-full mr-10px w24px h24px" />
-      <span>{{ userStore.userInfo.username }}</span>
+      <img :src="userStore.user.avatar" class="rounded-full mr-10px w24px h24px" />
+      <span>{{ userStore.user.username }}</span>
     </div>
     <template #dropdown>
       <el-dropdown-menu>
-        <el-dropdown-item @click="handleOpenUserProfile">
-          {{ $t("navbar.profile") }}
-        </el-dropdown-item>
-        <el-dropdown-item divided @click="logout">
-          {{ $t("navbar.logout") }}
-        </el-dropdown-item>
+        <el-dropdown-item @click="handleOpenUserProfile"> 个人中心</el-dropdown-item>
+        <el-dropdown-item divided @click="logout"> 注销登出</el-dropdown-item>
       </el-dropdown-menu>
     </template>
   </el-dropdown>
@@ -19,43 +15,43 @@
 
 <script setup lang="ts">
 defineOptions({
-  name: "UserProfile",
-});
+  name: 'UserProfile',
+})
 
-import { useTagsViewStore, useUserStore } from "@/store";
+import { useTagsViewStore, useUserStore } from '@/store'
 
-const tagsViewStore = useTagsViewStore();
-const userStore = useUserStore();
+const tagsViewStore = useTagsViewStore()
+const userStore = useUserStore()
 
-const route = useRoute();
-const router = useRouter();
+const route = useRoute()
+const router = useRouter()
 
 /**
  * 打开个人中心页面
  */
 function handleOpenUserProfile() {
-  router.push({ name: "Profile" });
+  router.push({ name: 'Profile' })
 }
 
 /**
  * 注销登出
  */
 function logout() {
-  ElMessageBox.confirm("确定注销并退出系统吗？", "提示", {
-    confirmButtonText: "确定",
-    cancelButtonText: "取消",
-    type: "warning",
+  ElMessageBox.confirm('确定注销并退出系统吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
     lockScroll: false,
   }).then(() => {
     userStore
       .logout()
       .then(() => {
-        tagsViewStore.delAllViews();
+        tagsViewStore.delAllViews()
       })
       .then(() => {
-        router.push(`/login?redirect=${route.fullPath}`);
-      });
-  });
+        router.push(`/login?redirect=${route.fullPath}`)
+      })
+  })
 }
 </script>
 

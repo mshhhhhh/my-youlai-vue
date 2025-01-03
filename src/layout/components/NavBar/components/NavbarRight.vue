@@ -19,12 +19,12 @@
     </template>
 
     <!-- 用户头像（个人中心、注销登录等） -->
-        <UserProfile />
+    <UserProfile />
 
     <!-- 设置面板 -->
-    <!--    <div v-if="defaultSettings.showSettings" @click="settingStore.settingsVisible = true">-->
-    <!--      <SvgIcon icon-class="setting" />-->
-    <!--    </div>-->
+    <div v-if="defaultSettings.showSettings" @click="settingStore.settingsVisible = true">
+      <SvgIcon icon-class="setting" />
+    </div>
   </div>
 </template>
 <script setup lang="ts">
