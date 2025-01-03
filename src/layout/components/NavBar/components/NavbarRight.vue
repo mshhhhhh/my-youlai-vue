@@ -3,7 +3,7 @@
     <!-- 非手机设备（窄屏）才显示 -->
     <template v-if="!isMobile">
       <!-- 搜索 -->
-      <MenuSearch />
+      <!--      <MenuSearch />-->
 
       <!-- 全屏 -->
       <Fullscreen />
@@ -12,34 +12,34 @@
       <SizeSelect />
 
       <!-- 语言选择 -->
-      <LangSelect />
+      <!--      <LangSelect />-->
 
       <!-- 消息通知 -->
-      <Notification />
+      <!--      <Notification />-->
     </template>
 
     <!-- 用户头像（个人中心、注销登录等） -->
-    <UserProfile />
+        <UserProfile />
 
     <!-- 设置面板 -->
-    <div v-if="defaultSettings.showSettings" @click="settingStore.settingsVisible = true">
-      <SvgIcon icon-class="setting" />
-    </div>
+    <!--    <div v-if="defaultSettings.showSettings" @click="settingStore.settingsVisible = true">-->
+    <!--      <SvgIcon icon-class="setting" />-->
+    <!--    </div>-->
   </div>
 </template>
 <script setup lang="ts">
-import defaultSettings from "@/settings";
-import { DeviceEnum } from "@/enums/DeviceEnum";
+import defaultSettings from '@/settings'
+import { DeviceEnum } from '@/enums/DeviceEnum'
 
-import { useAppStore, useSettingsStore } from "@/store";
+import { useAppStore, useSettingsStore } from '@/store'
 
-import UserProfile from "./UserProfile.vue";
-import Notification from "./Notification.vue";
+import UserProfile from './UserProfile.vue'
+import Notification from './Notification.vue'
 
-const appStore = useAppStore();
-const settingStore = useSettingsStore();
+const appStore = useAppStore()
+const settingStore = useSettingsStore()
 
-const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE);
+const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE)
 </script>
 
 <style lang="scss" scoped>
