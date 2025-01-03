@@ -7,6 +7,7 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    AppLink: typeof import('./../components/AppLink/index.vue')['default']
     AppMain: typeof import('./../layout/components/AppMain/index.vue')['default']
     Breadcrumb: typeof import('./../components/Breadcrumb/index.vue')['default']
     ElBacktop: typeof import('element-plus/es')['ElBacktop']
