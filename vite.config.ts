@@ -10,7 +10,7 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
-
+import UnoCSS from "unocss/vite";
 import { name, version, dependencies, devDependencies } from './package.json'
 
 // 平台的名称、版本、运行所需的 node 版本、依赖、构建时间的类型提示
@@ -27,6 +27,9 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
     plugins: [
       vue(),
       vueDevTools(),
+      UnoCSS({
+        hmrTopLevelAwait: false,
+      }),
       AutoImport({
         // 自动导入 Vue 相关函数，如：ref, reactive, toRef 等
         imports: ['vue', '@vueuse/core', 'pinia', 'vue-router', 'vue-i18n'],
