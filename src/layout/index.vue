@@ -57,11 +57,13 @@ import NavBar from './components/NavBar/index.vue'
 const appStore = useAppStore()
 const settingsStore = useSettingsStore()
 const permissionStore = usePermissionStore()
+
+// 获取窗口宽度
 const width = useWindowSize().width
 
 const WIDTH_DESKTOP = 992 // 响应式布局容器固定宽度  大屏（>=1200px） 中屏（>=992px） 小屏（>=768px）
-const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE)
-const isOpenSidebar = computed(() => appStore.sidebar.opened)
+const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE) // 是否为手机
+const isOpenSidebar = computed(() => appStore.sidebar.opened) // 是否打开侧边栏
 const showTagsView = computed(() => settingsStore.tagsView) // 是否显示tagsView
 const layout = computed(() => settingsStore.layout) // 布局模式 left top mix
 const activeTopMenuPath = computed(() => appStore.activeTopMenuPath) // 顶部菜单激活path

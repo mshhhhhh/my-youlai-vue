@@ -12,8 +12,6 @@ export function setupPermission() {
 
   router.beforeEach(async (to, from, next) => {
     NProgress.start()
-    console.log('进度条strat')
-    console.log(to)
     if (isLogin()) {
       if (to.path === '/login') {
         // 如果已登录，跳转到首页

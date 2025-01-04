@@ -3,7 +3,7 @@
     <!-- 非手机设备（窄屏）才显示 -->
     <template v-if="!isMobile">
       <!-- 搜索 -->
-      <!--      <MenuSearch />-->
+      <MenuSearch />
 
       <!-- 全屏 -->
       <Fullscreen />
@@ -12,7 +12,7 @@
       <SizeSelect />
 
       <!-- 语言选择 -->
-      <!--      <LangSelect />-->
+      <LangSelect />
 
       <!-- 消息通知 -->
       <Notification />
