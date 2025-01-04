@@ -1,7 +1,7 @@
 import type { NavigationGuardNext, RouteLocationNormalized, RouteRecordRaw } from 'vue-router'
 
-import NProgress from '@/utils/nprogress'
-import { isLogin, setToken } from '@/utils/auth'
+import NProgress from '@/utils/nprogress.ts'
+import { isLogin, setToken } from '@/utils/auth.ts'
 
 import router from '@/router'
 import { usePermissionStore, useUserStore } from '@/store'

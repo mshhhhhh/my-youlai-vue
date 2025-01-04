@@ -1,15 +1,18 @@
 import { createApp } from 'vue'
-import { createPinia } from 'pinia'
-import { setupPermission } from './permission' // 假设 permission 放在 src/utils 目录下
-import 'uno.css'
 import App from './App.vue'
-import router from './router'
+import setupPlugins from '@/plugins'
+
+// 本地SVG图标
 import 'virtual:svg-icons-register'
+// 暗黑主题样式
+import 'element-plus/theme-chalk/dark/css-vars.css'
+// 暗黑模式自定义变量
+import '@/styles/dark/css-vars.css'
+import '@/styles/index.scss'
+import 'uno.css'
+import 'animate.css'
 
 const app = createApp(App)
-// 设置权限
-setupPermission()
-app.use(createPinia())
-app.use(router)
-
+// 注册插件
+app.use(setupPlugins)
 app.mount('#app')

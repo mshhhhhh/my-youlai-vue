@@ -3,7 +3,7 @@
     <el-dropdown class="wh-full">
       <el-badge v-if="notices.length > 0" :offset="[-10, 15]" :value="notices.length" :max="99">
         <el-icon>
-          1
+          <Bell />
         </el-icon>
       </el-badge>
       <el-badge v-else>
@@ -12,153 +12,153 @@
         </el-icon>
       </el-badge>
 
-      <!--      <template #dropdown>-->
-      <!--        <div class="p-2">-->
-      <!--          <el-tabs v-model="activeTab">-->
-      <!--            <el-tab-pane label="通知" name="notice">-->
-      <!--              <template v-if="notices.length > 0">-->
-      <!--                <div v-for="(item, index) in notices" :key="index" class="w500px py-3">-->
-      <!--                  <div class="flex-y-center">-->
-      <!--                    <DictLabel v-model="item.type" code="notice_type" size="small" />-->
-      <!--                    <el-text-->
-      <!--                      size="small"-->
-      <!--                      class="w200px cursor-pointer !ml-2 !flex-1"-->
-      <!--                      truncated-->
-      <!--                      @click="handleReadNotice(item.id)"-->
-      <!--                    >-->
-      <!--                      {{ item.title }}-->
-      <!--                    </el-text>-->
+      <template #dropdown>
+        <div class="p-2">
+          <el-tabs v-model="activeTab">
+            <el-tab-pane label="通知" name="notice">
+              <template v-if="notices.length > 0">
+                <div v-for="(item, index) in notices" :key="index" class="w500px py-3">
+                  <div class="flex-y-center">
+                    <DictLabel v-model="item.type" code="notice_type" size="small" />
+                    <el-text
+                      size="small"
+                      class="w200px cursor-pointer !ml-2 !flex-1"
+                      truncated
+                      @click="handleReadNotice(item.id)"
+                    >
+                      {{ item.title }}
+                    </el-text>
 
-      <!--                    <div class="text-xs text-gray">-->
-      <!--                      {{ item.publishTime }}-->
-      <!--                    </div>-->
-      <!--                  </div>-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <template v-else>-->
-      <!--                <div class="flex-center h150px w350px">-->
-      <!--                  <el-empty :image-size="50" description="暂无通知" />-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <el-divider />-->
-      <!--              <div class="flex-x-between">-->
-      <!--                <el-link type="primary" :underline="false" @click="handleViewMore">-->
-      <!--                  <span class="text-xs">查看更多</span>-->
-      <!--                  <el-icon class="text-xs">-->
-      <!--                    <ArrowRight />-->
-      <!--                  </el-icon>-->
-      <!--                </el-link>-->
-      <!--                <el-link-->
-      <!--                  v-if="notices.length > 0"-->
-      <!--                  type="primary"-->
-      <!--                  :underline="false"-->
-      <!--                  @click="markAllAsRead"-->
-      <!--                >-->
-      <!--                  <span class="text-xs">全部已读</span>-->
-      <!--                </el-link>-->
-      <!--              </div>-->
-      <!--            </el-tab-pane>-->
-      <!--            <el-tab-pane label="消息" name="message">-->
-      <!--              <template v-if="messages.length > 0">-->
-      <!--                <div-->
-      <!--                  v-for="(item, index) in messages"-->
-      <!--                  :key="index"-->
-      <!--                  class="w400px flex-x-between p-1"-->
-      <!--                >-->
-      <!--                  <div class="flex-y-center">-->
-      <!--                    <DictLabel v-model="item.type" code="notice_type" size="small" />-->
-      <!--                    <el-link-->
-      <!--                      type="primary"-->
-      <!--                      class="w200px cursor-pointer !ml-2 !flex-1"-->
-      <!--                      @click="handleReadNotice(item.id)"-->
-      <!--                    >-->
-      <!--                      {{ item.title }}-->
-      <!--                    </el-link>-->
+                    <div class="text-xs text-gray">
+                      {{ item.publishTime }}
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="flex-center h150px w350px">
+                  <el-empty :image-size="50" description="暂无通知" />
+                </div>
+              </template>
+              <el-divider />
+              <div class="flex-x-between">
+                <el-link type="primary" :underline="false" @click="handleViewMore">
+                  <span class="text-xs">查看更多</span>
+                  <el-icon class="text-xs">
+                    <ArrowRight />
+                  </el-icon>
+                </el-link>
+                <el-link
+                  v-if="notices.length > 0"
+                  type="primary"
+                  :underline="false"
+                  @click="markAllAsRead"
+                >
+                  <span class="text-xs">全部已读</span>
+                </el-link>
+              </div>
+            </el-tab-pane>
+            <el-tab-pane label="消息" name="message">
+              <template v-if="messages.length > 0">
+                <div
+                  v-for="(item, index) in messages"
+                  :key="index"
+                  class="w400px flex-x-between p-1"
+                >
+                  <div class="flex-y-center">
+                    <DictLabel v-model="item.type" code="notice_type" size="small" />
+                    <el-link
+                      type="primary"
+                      class="w200px cursor-pointer !ml-2 !flex-1"
+                      @click="handleReadNotice(item.id)"
+                    >
+                      {{ item.title }}
+                    </el-link>
 
-      <!--                    <div class="text-xs text-gray-400">-->
-      <!--                      {{ item.publishTime }}-->
-      <!--                    </div>-->
-      <!--                  </div>-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <template v-else>-->
-      <!--                <div class="flex-center h150px w350px">-->
-      <!--                  <el-empty :image-size="50" description="暂无消息" />-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <el-divider />-->
-      <!--              <div class="flex-x-between">-->
-      <!--                <el-link-->
-      <!--                  v-if="tasks.length > 5"-->
-      <!--                  type="primary"-->
-      <!--                  :underline="false"-->
-      <!--                  @click="handleViewMore"-->
-      <!--                >-->
-      <!--                  <span class="text-xs">查看更多</span>-->
-      <!--                  <el-icon class="text-xs">-->
-      <!--                    <ArrowRight />-->
-      <!--                  </el-icon>-->
-      <!--                </el-link>-->
-      <!--                <el-link-->
-      <!--                  v-if="messages.length > 0"-->
-      <!--                  type="primary"-->
-      <!--                  :underline="false"-->
-      <!--                  @click="markAllAsRead"-->
-      <!--                >-->
-      <!--                  <span class="text-xs">全部已读</span>-->
-      <!--                </el-link>-->
-      <!--              </div>-->
-      <!--            </el-tab-pane>-->
+                    <div class="text-xs text-gray-400">
+                      {{ item.publishTime }}
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="flex-center h150px w350px">
+                  <el-empty :image-size="50" description="暂无消息" />
+                </div>
+              </template>
+              <el-divider />
+              <div class="flex-x-between">
+                <el-link
+                  v-if="tasks.length > 5"
+                  type="primary"
+                  :underline="false"
+                  @click="handleViewMore"
+                >
+                  <span class="text-xs">查看更多</span>
+                  <el-icon class="text-xs">
+                    <ArrowRight />
+                  </el-icon>
+                </el-link>
+                <el-link
+                  v-if="messages.length > 0"
+                  type="primary"
+                  :underline="false"
+                  @click="markAllAsRead"
+                >
+                  <span class="text-xs">全部已读</span>
+                </el-link>
+              </div>
+            </el-tab-pane>
 
-      <!--            <el-tab-pane label="待办" name="task">-->
-      <!--              <template v-if="tasks.length > 0">-->
-      <!--                <div v-for="(item, index) in tasks" :key="index" class="w500px py-3">-->
-      <!--                  <div class="flex-y-center">-->
-      <!--                    <DictLabel v-model="item.type" code="notice_type" size="small" />-->
-      <!--                    <el-link-->
-      <!--                      type="primary"-->
-      <!--                      class="w200px cursor-pointer !ml-2 !flex-1"-->
-      <!--                      @click="handleReadNotice(item.id)"-->
-      <!--                    >-->
-      <!--                      {{ item.title }}-->
-      <!--                    </el-link>-->
-      <!--                    <div class="text-xs text-gray-400">-->
-      <!--                      {{ item.publishTime }}-->
-      <!--                    </div>-->
-      <!--                  </div>-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <template v-else>-->
-      <!--                <div class="flex-center h150px w350px">-->
-      <!--                  <el-empty :image-size="50" description="暂无待办" />-->
-      <!--                </div>-->
-      <!--              </template>-->
-      <!--              <el-divider />-->
-      <!--              <div class="flex-x-between">-->
-      <!--                <el-link-->
-      <!--                  v-if="tasks.length > 5"-->
-      <!--                  type="primary"-->
-      <!--                  :underline="false"-->
-      <!--                  @click="handleViewMore"-->
-      <!--                >-->
-      <!--                  <span class="text-xs">查看更多</span>-->
-      <!--                  <el-icon class="text-xs">-->
-      <!--                    <ArrowRight />-->
-      <!--                  </el-icon>-->
-      <!--                </el-link>-->
-      <!--                <el-link-->
-      <!--                  v-if="tasks.length > 0"-->
-      <!--                  type="primary"-->
-      <!--                  :underline="false"-->
-      <!--                  @click="markAllAsRead"-->
-      <!--                >-->
-      <!--                  <span class="text-xs">全部已读</span>-->
-      <!--                </el-link>-->
-      <!--              </div>-->
-      <!--            </el-tab-pane>-->
-      <!--          </el-tabs>-->
-      <!--        </div>-->
-      <!--      </template>-->
+            <el-tab-pane label="待办" name="task">
+              <template v-if="tasks.length > 0">
+                <div v-for="(item, index) in tasks" :key="index" class="w500px py-3">
+                  <div class="flex-y-center">
+                    <DictLabel v-model="item.type" code="notice_type" size="small" />
+                    <el-link
+                      type="primary"
+                      class="w200px cursor-pointer !ml-2 !flex-1"
+                      @click="handleReadNotice(item.id)"
+                    >
+                      {{ item.title }}
+                    </el-link>
+                    <div class="text-xs text-gray-400">
+                      {{ item.publishTime }}
+                    </div>
+                  </div>
+                </div>
+              </template>
+              <template v-else>
+                <div class="flex-center h150px w350px">
+                  <el-empty :image-size="50" description="暂无待办" />
+                </div>
+              </template>
+              <el-divider />
+              <div class="flex-x-between">
+                <el-link
+                  v-if="tasks.length > 5"
+                  type="primary"
+                  :underline="false"
+                  @click="handleViewMore"
+                >
+                  <span class="text-xs">查看更多</span>
+                  <el-icon class="text-xs">
+                    <ArrowRight />
+                  </el-icon>
+                </el-link>
+                <el-link
+                  v-if="tasks.length > 0"
+                  type="primary"
+                  :underline="false"
+                  @click="markAllAsRead"
+                >
+                  <span class="text-xs">全部已读</span>
+                </el-link>
+              </div>
+            </el-tab-pane>
+          </el-tabs>
+        </div>
+      </template>
     </el-dropdown>
 
     <!--    <NoticeDetail ref="noticeDetailRef" />-->

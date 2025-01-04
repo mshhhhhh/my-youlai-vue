@@ -45,5 +45,4 @@ const isSidebarCollapsed = computed(() => !appStore.sidebar.opened)
     height: calc(100vh - $navbar-height);
   }
 }
-
 </style>

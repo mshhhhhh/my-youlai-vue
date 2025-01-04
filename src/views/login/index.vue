@@ -1,28 +1,34 @@
 <template>
   <div class="login">
     <!-- 登录页头部 -->
-<!--    <div class="login-header">-->
-<!--      <div class="flex-y-center">-->
-<!--        <el-switch inline-prompt active-icon="Moon" inactive-icon="Sunny" />-->
-        <!--        <lang-select class="ml-2 cursor-pointer" />-->
-<!--      </div>-->
-<!--    </div>-->
+    <div class="login-header">
+      <div class="flex-y-center">
+        <el-switch
+          v-model="isDark"
+          inline-prompt
+          active-icon="Moon"
+          inactive-icon="Sunny"
+          @change="toggleTheme"
+        />
+        <lang-select class="ml-2 cursor-pointer" />
+      </div>
+    </div>
 
     <!-- 登录页内容 -->
     <div class="login-form">
       <el-form ref="loginFormRef" :model="loginData" :rules="loginRules">
         <div class="form-title">
-          <h2>标题</h2>
+          <h2>{{ defaultSettings.title }}</h2>
           <el-dropdown style="position: absolute; right: 0">
             <div class="cursor-pointer">
               <el-icon>
-                <!--                <arrow-down />-->
+                <arrow-down />
               </el-icon>
             </div>
             <template #dropdown>
               <el-dropdown-menu>
                 <el-dropdown-item>
-                  <el-tag>版本</el-tag>
+                  <el-tag>{{ defaultSettings.version }}</el-tag>
                 </el-dropdown-item>
                 <el-dropdown-item @click="setLoginCredentials('root', '123456')">
                   超级管理员：root/123456
@@ -42,12 +48,12 @@
         <el-form-item prop="username">
           <div class="input-wrapper">
             <el-icon class="mx-2">
-              <!--              <User />-->
+              <User />
             </el-icon>
             <el-input
               ref="username"
               v-model="loginData.username"
-              placeholder="用户名"
+              :placeholder="t('login.username')"
               name="username"
               size="large"
               class="h-[48px]"
@@ -56,15 +62,15 @@
         </el-form-item>
 
         <!-- 密码 -->
-        <el-tooltip :visible="isCapslock" content="大写锁定已打开" placement="right">
+        <el-tooltip :visible="isCapslock" :content="t('login.capsLock')" placement="right">
           <el-form-item prop="password">
             <div class="input-wrapper">
               <el-icon class="mx-2">
-                <!--                <Lock />-->
+                <Lock />
               </el-icon>
               <el-input
                 v-model="loginData.password"
-                placeholder="密码"
+                :placeholder="t('login.password')"
                 type="password"
                 name="password"
                 size="large"
@@ -86,19 +92,22 @@
               auto-complete="off"
               size="large"
               class="flex-1"
-              placeholder="验证码"
+              :placeholder="t('login.captchaCode')"
               @keyup.enter="handleLoginSubmit"
             />
 
             <el-image :src="captchaBase64" class="captcha-img" @click="getCaptcha" />
-            <!--            <el-image src="https://mushengh.oss-cn-beijing.aliyuncs.com/crops/binlocation/background.png"/>-->
           </div>
         </el-form-item>
 
         <div class="flex-x-between w-full py-1">
-          <el-checkbox>记住我</el-checkbox>
+          <el-checkbox>
+            {{ t('login.rememberMe') }}
+          </el-checkbox>
 
-          <el-link type="primary" href="/forget-password">忘记密码</el-link>
+          <el-link type="primary" href="/forget-password">
+            {{ t('login.forgetPassword') }}
+          </el-link>
         </div>
 
         <!-- 登录按钮 -->
@@ -109,12 +118,12 @@
           class="w-full"
           @click.prevent="handleLoginSubmit"
         >
-          登录
+          {{ t('login.login') }}
         </el-button>
 
         <!-- 第三方登录 -->
         <el-divider>
-          <el-text size="small">其他登录方式</el-text>
+          <el-text size="small">{{ t('login.otherLoginMethods') }}</el-text>
         </el-divider>
         <div class="third-party-login">
           <svg-icon icon-class="wechat" class="icon" />
@@ -128,10 +137,8 @@
     <!-- 登录页底部 -->
     <div class="login-footer">
       <el-text size="small">
-        Copyright © 2021 - 2024 youlai.tech All Rights Reserved.
-        <el-link :underline="false" href="http://beian.miit.gov.cn/" target="_blank">
-          皖ICP备20006496号-2
-        </el-link>
+        Copyright © 2021 - 2025 youlai.tech All Rights Reserved.
+        <a href="http://beian.miit.gov.cn/" target="_blank">皖ICP备20006496号-2</a>
       </el-text>
     </div>
   </div>
@@ -139,20 +146,27 @@
 
 <script setup lang="ts">
 import { type LocationQuery, useRoute } from 'vue-router'
-import { ref, computed, onMounted } from 'vue'
+import { useI18n } from 'vue-i18n'
+
 import AuthAPI, { type LoginData } from '@/api/auth'
 import router from '@/router'
 
 import type { FormInstance } from 'element-plus'
 
-import { useUserStore, useDictStore } from '@/store'
+import defaultSettings from '@/settings'
+import { ThemeEnum } from '@/enums/ThemeEnum'
+
+import { useSettingsStore, useUserStore, useDictStore } from '@/store'
 
 const userStore = useUserStore()
+const settingsStore = useSettingsStore()
 const dictStore = useDictStore()
 
 const route = useRoute()
+const { t } = useI18n()
 const loginFormRef = ref<FormInstance>()
 
+const isDark = ref(settingsStore.theme === ThemeEnum.DARK) // 是否暗黑模式
 const loading = ref(false) // 按钮 loading 状态
 const isCapslock = ref(false) // 是否大写锁定
 const captchaBase64 = ref() // 验证码图片Base64字符串
@@ -170,18 +184,18 @@ const loginRules = computed(() => {
       {
         required: true,
         trigger: 'blur',
-        message: '请输入用户名',
+        message: t('login.message.username.required'),
       },
     ],
     password: [
       {
         required: true,
         trigger: 'blur',
-        message: '请输入密码',
+        message: t('login.message.password.required'),
       },
       {
         min: 6,
-        message: '密码至少为6位',
+        message: t('login.message.password.min'),
         trigger: 'blur',
       },
     ],
@@ -189,7 +203,7 @@ const loginRules = computed(() => {
       {
         required: true,
         trigger: 'blur',
-        message: '请输入验证码',
+        message: t('login.message.captchaCode.required'),
       },
     ],
   }
@@ -251,6 +265,12 @@ function parseRedirect(): {
   return { path, queryParams }
 }
 
+// 主题切换
+const toggleTheme = () => {
+  const newTheme = settingsStore.theme === ThemeEnum.DARK ? ThemeEnum.LIGHT : ThemeEnum.DARK
+  settingsStore.changeTheme(newTheme)
+}
+
 // 检查输入大小写
 function checkCapslock(event: KeyboardEvent) {
   // 防止浏览器密码自动填充时报错
@@ -277,6 +297,7 @@ onMounted(() => {
   justify-content: center;
   width: 100%;
   height: 100%;
+  padding: 20px;
   overflow-y: auto;
   background: url('@/assets/images/login-bg.jpg') no-repeat center right;
 
@@ -314,7 +335,7 @@ onMounted(() => {
 
     @media (width <= 460px) {
       width: 100%;
-      padding: 0 20px;
+      padding: 20px;
     }
 
     .form-title {
@@ -356,9 +377,10 @@ onMounted(() => {
   }
 
   .login-footer {
-    position: absolute;
+    position: fixed;
     bottom: 0;
     width: 100%;
+    padding: 10px 0;
     text-align: center;
   }
 }

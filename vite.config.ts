@@ -10,7 +10,7 @@ import { ElementPlusResolver } from 'unplugin-vue-components/resolvers'
 import Icons from 'unplugin-icons/vite'
 import IconsResolver from 'unplugin-icons/resolver'
 import { createSvgIconsPlugin } from 'vite-plugin-svg-icons'
-import UnoCSS from "unocss/vite";
+import UnoCSS from 'unocss/vite'
 import { name, version, dependencies, devDependencies } from './package.json'
 
 // 平台的名称、版本、运行所需的 node 版本、依赖、构建时间的类型提示
@@ -50,9 +50,9 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
           // 自动导入 Element Plus 组件
           ElementPlusResolver(),
           // 自动注册图标组件
-          IconsResolver({
-            enabledCollections: ['ep'], // element-plus图标库，其他图标库 https://icon-sets.iconify.design/
-          }),
+          // IconsResolver({
+          //   enabledCollections: ['ep'], // element-plus图标库，其他图标库 https://icon-sets.iconify.design/
+          // }),
         ],
         // 指定自定义组件位置(默认:src/components)
         dirs: ['src/components', 'src/**/components'],
@@ -80,7 +80,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       preprocessorOptions: {
         // 定义全局 SCSS 变量
         scss: {
-          api: "modern-compiler",
+          api: 'modern-compiler',
           additionalData: `
           @use "@/styles/variables.scss" as *;
           @use "element-plus/theme-chalk/src/index.scss" as *;

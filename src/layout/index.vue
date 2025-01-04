@@ -10,17 +10,38 @@
     <!-- 公用侧边栏 -->
     <Sidebar class="sidebar-container" />
 
+    <!-- 混合布局 -->
+    <div v-if="layout === LayoutEnum.MIX" class="mix-container">
+      <!--      <div class="mix-container-sidebar">-->
+      <!--        <el-scrollbar>-->
+      <!--          <SidebarMenu :menu-list="mixLeftMenus" :base-path="activeTopMenuPath" />-->
+      <!--        </el-scrollbar>-->
+      <!--        <div class="sidebar-toggle">-->
+      <!--          <hamburger :is-active="appStore.sidebar.opened" @toggle-click="toggleSidebar" />-->
+      <!--        </div>-->
+      <!--      </div>-->
+
+      <!--      <div :class="{ hasTagsView: showTagsView }" class="main-container">-->
+      <!--        <TagsView v-if="showTagsView" />-->
+      <!--        <AppMain />-->
+      <!--        <Settings v-if="defaultSettings.showSettings" />-->
+      <!--        &lt;!&ndash; 返回顶部 &ndash;&gt;-->
+      <!--        <el-backtop target=".app-main">-->
+      <!--          <svg-icon icon-class="backtop" size="24px" />-->
+      <!--        </el-backtop>-->
+      <!--      </div>-->
+    </div>
+
     <!-- 左侧和顶部布局 -->
-    <div :class="{ hasTagsView: showTagsView }" class="main-container">
-      <div :class="{ 'fixed-header': fixedHeader }">
-        <NavBar v-if="layout === LayoutEnum.LEFT" />
-      </div>
+    <div v-else :class="{ hasTagsView: showTagsView }" class="main-container">
+      <NavBar v-if="layout === LayoutEnum.LEFT" />
+      <TagsView v-if="showTagsView" />
       <AppMain />
       <Settings v-if="defaultSettings.showSettings" />
       <!-- 返回顶部 -->
-      <!--      <el-backtop target=".app-main">-->
-      <!--        <svg-icon icon-class="backtop" size="24px" />-->
-      <!--      </el-backtop>-->
+      <el-backtop target=".app-main">
+        <svg-icon icon-class="backtop" size="24px" />
+      </el-backtop>
     </div>
   </div>
 </template>
@@ -41,7 +62,6 @@ const width = useWindowSize().width
 const WIDTH_DESKTOP = 992 // 响应式布局容器固定宽度  大屏（>=1200px） 中屏（>=992px） 小屏（>=768px）
 const isMobile = computed(() => appStore.device === DeviceEnum.MOBILE)
 const isOpenSidebar = computed(() => appStore.sidebar.opened)
-const fixedHeader = computed(() => settingsStore.fixedHeader) // 是否固定header
 const showTagsView = computed(() => settingsStore.tagsView) // 是否显示tagsView
 const layout = computed(() => settingsStore.layout) // 布局模式 left top mix
 const activeTopMenuPath = computed(() => appStore.activeTopMenuPath) // 顶部菜单激活path
@@ -65,7 +85,6 @@ const classObj = computed(() => ({
   [`layout-${settingsStore.layout}`]: true,
 }))
 
-// 监听窗口宽度变化，动态调整设备模式（MOBILE 或 DESKTOP）。
 watchEffect(() => {
   appStore.toggleDevice(width.value < WIDTH_DESKTOP ? DeviceEnum.MOBILE : DeviceEnum.DESKTOP)
   if (width.value >= WIDTH_DESKTOP) {
