@@ -5,11 +5,8 @@ import { store, useDictStoreHook } from '@/store'
 import { setToken, setRefreshToken, getRefreshToken, clearToken } from '@/utils/auth'
 import { usePermissionStoreHook } from '@/store/modules/permission'
 
-export const useUserStore = defineStore('user', () => {
-  const user = ref<UserInfo>({
-    roles: [],
-    perms: [],
-  })
+export const useUserStore = defineStore('userInfo', () => {
+  const userInfo = useStorage<UserInfo>('userInfo', {} as UserInfo)
 
   // 登录
   function login(loginData: LoginData) {
@@ -39,7 +36,7 @@ export const useUserStore = defineStore('user', () => {
             reject('getUserInfo: roles must be a non-null array!')
             return
           }
-          Object.assign(user.value, { ...data })
+          Object.assign(userInfo.value, { ...data })
           resolve(data)
         })
         .catch((error) => {
@@ -77,7 +74,7 @@ export const useUserStore = defineStore('user', () => {
   }
 
   return {
-    user,
+    userInfo,
     login,
     getUserInfo,
     logout,

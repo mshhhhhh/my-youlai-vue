@@ -74,7 +74,7 @@ function redirectToLogin(to: RouteLocationNormalized, next: NavigationGuardNext)
 
 /** 判断是否有权限 */
 export function hasAuth(value: string | string[], type: 'button' | 'role' = 'button') {
-  const { roles, perms } = useUserStore().user
+  const { roles, perms } = useUserStore().userInfo
 
   // 超级管理员 拥有所有权限
   if (type === 'button' && roles.includes('ROOT')) {
