@@ -1,28 +1,29 @@
-import AuthAPI, { type LoginData } from "@/api/auth";
-import UserAPI, { type UserInfo } from "@/api/user";
-import { resetRouter } from "@/router";
-import { store } from "@/store";
-import { setToken, removeToken } from "@/utils/auth";
+import AuthAPI, { type LoginData } from '@/api/auth'
+import UserAPI, { type UserInfo } from '@/api/user'
+import { resetRouter } from '@/router'
+import { store, useDictStoreHook } from '@/store'
+import { setToken, setRefreshToken, getRefreshToken, clearToken } from '@/utils/auth'
+import { usePermissionStoreHook } from '@/store/modules/permission'
 
-export const useUserStore = defineStore("user", () => {
+export const useUserStore = defineStore('user', () => {
   const user = ref<UserInfo>({
     roles: [],
     perms: [],
-  });
+  })
 
   // 登录
   function login(loginData: LoginData) {
     return new Promise<void>((resolve, reject) => {
       AuthAPI.login(loginData)
         .then((data) => {
-          const { tokenType, accessToken } = data;
-          setToken(tokenType + " " + accessToken); // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
-          resolve();
+          const { tokenType, accessToken } = data
+          setToken(tokenType + ' ' + accessToken) // Bearer eyJhbGciOiJIUzI1NiJ9.xxx.xxx
+          resolve()
         })
         .catch((error) => {
-          reject(error);
-        });
-    });
+          reject(error)
+        })
+    })
   }
 
   // 获取信息(用户昵称、头像、角色集合、权限集合)
@@ -31,20 +32,20 @@ export const useUserStore = defineStore("user", () => {
       UserAPI.getInfo()
         .then((data) => {
           if (!data) {
-            reject("Verification failed, please Login again.");
-            return;
+            reject('Verification failed, please Login again.')
+            return
           }
           if (!data.roles || data.roles.length <= 0) {
-            reject("getUserInfo: roles must be a non-null array!");
-            return;
+            reject('getUserInfo: roles must be a non-null array!')
+            return
           }
-          Object.assign(user.value, { ...data });
-          resolve(data);
+          Object.assign(user.value, { ...data })
+          resolve(data)
         })
         .catch((error) => {
-          reject(error);
-        });
-    });
+          reject(error)
+        })
+    })
   }
 
   // 用户登出
@@ -52,22 +53,27 @@ export const useUserStore = defineStore("user", () => {
     return new Promise<void>((resolve, reject) => {
       AuthAPI.logout()
         .then(() => {
-          location.reload(); // 清空路由
-          resolve();
+          location.reload() // 清空路由
+          resolve()
         })
         .catch((error) => {
-          reject(error);
-        });
-    });
+          reject(error)
+        })
+    })
   }
 
-  // 移除token
-  function resetToken() {
+  /**
+   * 清理用户数据
+   *
+   * @returns
+   */
+  function clearUserData() {
     return new Promise<void>((resolve) => {
-      removeToken();
-      resetRouter();
-      resolve();
-    });
+      clearToken()
+      usePermissionStoreHook().resetRouter()
+      useDictStoreHook().clearDictionaryCache()
+      resolve()
+    })
   }
 
   return {
@@ -75,9 +81,9 @@ export const useUserStore = defineStore("user", () => {
     login,
     getUserInfo,
     logout,
-    resetToken,
-  };
-});
+    clearUserData,
+  }
+})
 
 /**
  * 用于在组件外部（如在Pinia Store 中）使用 Pinia 提供的 store 实例。
@@ -85,5 +91,5 @@ export const useUserStore = defineStore("user", () => {
  * https://pinia.vuejs.org/core-concepts/outside-component-usage.html#using-a-store-outside-of-a-component
  */
 export function useUserStoreHook() {
-  return useUserStore(store);
+  return useUserStore(store)
 }
