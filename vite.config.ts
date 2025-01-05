@@ -2,7 +2,7 @@ import { fileURLToPath, URL } from 'node:url'
 
 import { ConfigEnv, defineConfig, loadEnv, UserConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
-import vueDevTools from 'vite-plugin-vue-devtools'
+import VueDevTools from 'vite-plugin-vue-devtools'
 import AutoImport from 'unplugin-auto-import/vite'
 import Components from 'unplugin-vue-components/vite'
 import path from 'path'
@@ -26,7 +26,12 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
   return {
     plugins: [
       vue(),
-      vueDevTools(),
+      VueDevTools({
+        // 启用 Vue DevTools
+        componentInspector: true,
+        // 将默认编辑器从 VS Code 更改为 WebStorm
+        launchEditor: 'webstorm',
+      }),
       UnoCSS({
         hmrTopLevelAwait: false,
       }),
