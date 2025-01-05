@@ -50,6 +50,7 @@ declare module 'vue' {
     ElTooltip: typeof import('element-plus/es')['ElTooltip']
     ElWatermark: typeof import('element-plus/es')['ElWatermark']
     Fullscreen: typeof import('./../components/Fullscreen/index.vue')['default']
+    GithubCorner: typeof import('./../components/GithubCorner/index.vue')['default']
     Hamburger: typeof import('./../layout/components/Hamburger/index.vue')['default']
     LangSelect: typeof import('./../components/LangSelect/index.vue')['default']
     LayoutSelect: typeof import('./../layout/components/Settings/components/LayoutSelect.vue')['default']

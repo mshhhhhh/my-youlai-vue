@@ -167,7 +167,7 @@
 
 <script setup lang="ts">
 import NoticeAPI, { type NoticePageVO } from '@/api/notice'
-import WebSocketManager from '@/utils/websocket'
+// import WebSocketManager from '@/utils/websocket'
 import router from '@/router'
 
 const activeTab = ref('notice')
@@ -177,32 +177,32 @@ const tasks = ref<any[]>([])
 const noticeDetailRef = ref()
 
 // 获取未读消息列表并连接 WebSocket
-onMounted(() => {
-  NoticeAPI.getMyNoticePage({ pageNum: 1, pageSize: 5, isRead: 0 }).then((data) => {
-    notices.value = data.list
-  })
-
-  WebSocketManager.subscribeToTopic('/user/queue/message', (message) => {
-    console.log('收到消息：', message)
-    const data = JSON.parse(message)
-    const id = data.id
-    if (!notices.value.some((notice) => notice.id == id)) {
-      notices.value.unshift({
-        id,
-        title: data.title,
-        type: data.type,
-        publishTime: data.publishTime,
-      })
-
-      ElNotification({
-        title: '您收到一条新的通知消息！',
-        message: data.title,
-        type: 'success',
-        position: 'bottom-right',
-      })
-    }
-  })
-})
+// onMounted(() => {
+//   NoticeAPI.getMyNoticePage({ pageNum: 1, pageSize: 5, isRead: 0 }).then((data) => {
+//     notices.value = data.list
+//   })
+//
+//   WebSocketManager.subscribeToTopic('/user/queue/message', (message) => {
+//     console.log('收到消息：', message)
+//     const data = JSON.parse(message)
+//     const id = data.id
+//     if (!notices.value.some((notice) => notice.id == id)) {
+//       notices.value.unshift({
+//         id,
+//         title: data.title,
+//         type: data.type,
+//         publishTime: data.publishTime,
+//       })
+//
+//       ElNotification({
+//         title: '您收到一条新的通知消息！',
+//         message: data.title,
+//         type: 'success',
+//         position: 'bottom-right',
+//       })
+//     }
+//   })
+// })
 
 // 阅读通知公告
 function handleReadNotice(id: string) {
