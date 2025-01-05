@@ -201,7 +201,7 @@ const loginRules = computed(() => {
     ],
     captchaCode: [
       {
-        required: true,
+        // required: true,
         trigger: 'blur',
         message: t('login.message.captchaCode.required'),
       },
