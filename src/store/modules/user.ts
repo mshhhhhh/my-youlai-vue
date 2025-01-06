@@ -29,11 +29,11 @@ export const useUserStore = defineStore('userInfo', () => {
       UserAPI.getInfo()
         .then((data) => {
           if (!data) {
-            reject('Verification failed, please Login again.')
+            reject('验证失败，请重新登录')
             return
           }
           if (!data.roles || data.roles.length <= 0) {
-            reject('getUserInfo: roles must be a non-null array!')
+            reject('获取用户信息: 角色列表必须是非null数组!')
             return
           }
           Object.assign(userInfo.value, { ...data })

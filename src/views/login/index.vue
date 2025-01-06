@@ -230,9 +230,11 @@ async function handleLoginSubmit() {
           await dictStore.loadDictionaries()
           // 跳转到登录前的页面
           const { path, queryParams } = parseRedirect()
-          router.push({ path: path, query: queryParams })
+          await router.push({ path: path, query: queryParams })
         })
-        .catch(() => {
+        .catch((error) => {
+          ElMessage.error(error)
+          userStore.clearUserData()
           getCaptcha()
         })
         .finally(() => {
