@@ -7,10 +7,10 @@
           v-if="item.redirect === 'noredirect' || index === breadcrumbs.length - 1"
           class="color-gray-400"
         >
-          {{ item.meta.title }}
+          {{ translateRouteTitle(item.meta.title) }}
         </span>
         <a v-else @click.prevent="handleLink(item)">
-          {{ item.meta.title }}
+          {{ translateRouteTitle(item.meta.title) }}
         </a>
       </el-breadcrumb-item>
     </transition-group>
@@ -21,6 +21,8 @@
 import { type RouteLocationMatched } from 'vue-router'
 import { compile } from 'path-to-regexp'
 import router from '@/router'
+import { translateRouteTitle } from "@/utils/i18n";
+
 
 const currentRoute = useRoute()
 const pathCompile = (path: string) => {

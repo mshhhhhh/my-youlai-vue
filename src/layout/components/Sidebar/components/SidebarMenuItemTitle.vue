@@ -6,10 +6,11 @@
   <svg-icon v-else-if="icon" :icon-class="icon" />
   <svg-icon v-else icon-class="menu" />
   <!-- 菜单标题 -->
-  <span v-if="title" class="ml-1">{{ title }}</span>
+  <span v-if="title" class="ml-1">{{ translateRouteTitle(title) }}</span>
 </template>
 
 <script setup lang="ts">
+import { translateRouteTitle } from "@/utils/i18n";
 defineProps({
   icon: {
     type: String,
