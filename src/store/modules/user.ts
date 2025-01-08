@@ -50,7 +50,7 @@ export const useUserStore = defineStore('userInfo', () => {
     return new Promise<void>((resolve, reject) => {
       AuthAPI.logout()
         .then(() => {
-          location.reload() // 清空路由
+          clearUserData();
           resolve()
         })
         .catch((error) => {
