@@ -4,8 +4,8 @@
     <github-corner class="github-corner" />
 
     <el-card shadow="never" class="mt-2">
-      <el-row class="h-80px">
-        <el-col :span="18" :xs="24">
+      <el-row>
+        <el-col :span="16" :xs="24">
           <div class="flex-x-start">
             <img
               class="wh-80px rounded-full"
@@ -18,9 +18,10 @@
           </div>
         </el-col>
 
-        <el-col :span="6" :xs="24">
+        <el-col :span="8" :xs="24">
           <el-row class="h-80px flex-y-center" :gutter="10">
-            <el-col :span="10">
+            <el-col :span="3"></el-col>
+            <el-col :span="7">
               <div class="font-bold color-#ff9a2e text-sm flex-y-center">
                 <el-icon class="mr-2px">
                   <Folder />
@@ -35,14 +36,10 @@
                 <el-link href="https://github.com/youlaitech/vue3-element-admin" target="_blank">
                   <SvgIcon icon-class="github" class="text-lg color-#4080ff" />
                 </el-link>
-                <el-divider direction="vertical" />
-                <el-link href="https://gitcode.com/youlai/vue3-element-admin" target="_blank">
-                  <SvgIcon icon-class="gitcode" class="text-lg color-#ff9a2e" />
-                </el-link>
               </div>
             </el-col>
 
-            <el-col :span="10">
+            <el-col :span="7">
               <div class="font-bold color-#4080ff text-sm flex-y-center">
                 <el-icon class="mr-2px">
                   <Document />
@@ -60,14 +57,10 @@
                 >
                   <SvgIcon icon-class="csdn" class="text-lg" />
                 </el-link>
-                <el-divider direction="vertical" />
-                <el-link href="https://www.cnblogs.com/haoxianrui/p/17331952.html" target="_blank">
-                  <SvgIcon icon-class="cnblogs" class="text-lg" />
-                </el-link>
               </div>
             </el-col>
 
-            <el-col :span="4">
+            <el-col :span="7">
               <div class="font-bold color-#f76560 text-sm flex-y-center">
                 <el-icon class="mr-2px">
                   <VideoCamera />
