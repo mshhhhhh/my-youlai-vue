@@ -69,6 +69,8 @@ function changeThemeColor(color: string) {
   settingsStore.changeThemeColor(color)
 }
 
+
+
 /**
  * 切换主题
  *
