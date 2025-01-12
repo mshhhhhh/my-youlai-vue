@@ -31,7 +31,7 @@
 /**
  * 导入模块：先外部库，再内部模块，最后导入样式和工具类
  */
-import { LocationQueryRaw, RouteRecordRaw } from "vue-router";
+import  {type LocationQueryRaw,type RouteRecordRaw } from "vue-router";
 import { usePermissionStore, useAppStore } from "@/store";
 import { translateRouteTitle } from "@/utils/i18n";
 import variables from "@/styles/variables.module.scss";

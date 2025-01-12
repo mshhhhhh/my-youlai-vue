@@ -7,10 +7,10 @@
     <template #dropdown>
       <el-dropdown-menu>
         <el-dropdown-item @click="handleOpenUserProfile">
-          {{ $t("navbar.profile") }}
+          {{ t('navbar.profile') }}
         </el-dropdown-item>
         <el-dropdown-item divided @click="logout">
-          {{ $t("navbar.logout") }}
+          {{ t('navbar.logout') }}
         </el-dropdown-item>
       </el-dropdown-menu>
     </template>
@@ -18,44 +18,46 @@
 </template>
 
 <script setup lang="ts">
+import { useI18n } from 'vue-i18n'
+const {  t } = useI18n();
 defineOptions({
-  name: "UserProfile",
-});
+  name: 'UserProfile',
+})
 
-import { useTagsViewStore, useUserStore } from "@/store";
+import { useTagsViewStore, useUserStore } from '@/store'
 
-const tagsViewStore = useTagsViewStore();
-const userStore = useUserStore();
+const tagsViewStore = useTagsViewStore()
+const userStore = useUserStore()
 
-const route = useRoute();
-const router = useRouter();
+const route = useRoute()
+const router = useRouter()
 
 /**
  * 打开个人中心页面
  */
 function handleOpenUserProfile() {
-  router.push({ name: "Profile" });
+  router.push({ name: 'Profile' })
 }
 
 /**
  * 注销登出
  */
 function logout() {
-  ElMessageBox.confirm("确定注销并退出系统吗？", "提示", {
-    confirmButtonText: "确定",
-    cancelButtonText: "取消",
-    type: "warning",
+  ElMessageBox.confirm('确定注销并退出系统吗？', '提示', {
+    confirmButtonText: '确定',
+    cancelButtonText: '取消',
+    type: 'warning',
     lockScroll: false,
   }).then(() => {
     userStore
       .logout()
       .then(() => {
-        tagsViewStore.delAllViews();
+        tagsViewStore.delAllViews()
       })
       .then(() => {
-        router.push(`/login?redirect=${route.fullPath}`);
-      });
-  });
+        router.push(`/login?redirect=${route.fullPath}`)
+      })
+  })
 }
 </script>
 
