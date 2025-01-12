@@ -112,24 +112,24 @@
               </template>
 
               <div class="flex-x-between mt-2">
-                <!--                <div class="flex-y-center">-->
-                <!--                  <span class="text-lg">{{ visitStatsData.todayUvCount }}</span>-->
-                <!--                  <span-->
-                <!--                    :class="['text-xs', 'ml-2', getGrowthRateClass(visitStatsData.uvGrowthRate)]"-->
-                <!--                  >-->
-                <!--                    <el-icon>-->
-                <!--                      <Top v-if="visitStatsData.uvGrowthRate > 0" />-->
-                <!--                      <Bottom v-else-if="visitStatsData.uvGrowthRate < 0" />-->
-                <!--                    </el-icon>-->
-                <!--                    {{ formatGrowthRate(visitStatsData.uvGrowthRate) }}-->
-                <!--                  </span>-->
-                <!--                </div>-->
+                <div class="flex-y-center">
+                  <span class="text-lg">{{ visitStatsData.todayUvCount }}</span>
+                  <span
+                    :class="['text-xs', 'ml-2', getGrowthRateClass(visitStatsData.uvGrowthRate)]"
+                  >
+                    <el-icon>
+                      <Top v-if="visitStatsData.uvGrowthRate > 0" />
+                      <Bottom v-else-if="visitStatsData.uvGrowthRate < 0" />
+                    </el-icon>
+                    {{ formatGrowthRate(visitStatsData.uvGrowthRate) }}
+                  </span>
+                </div>
                 <svg-icon icon-class="visitor" size="2em" />
               </div>
 
               <div class="flex-x-between mt-2 text-sm text-gray">
                 <span>总访客数</span>
-                <!--                <span>{{ visitStatsData.totalUvCount }}</span>-->
+                <span>{{ visitStatsData.totalUvCount }}</span>
               </div>
             </el-card>
           </template>
@@ -168,24 +168,24 @@
               </template>
 
               <div class="flex-x-between mt-2">
-                <!--                <div class="flex-y-center">-->
-                <!--                  <span class="text-lg">{{ visitStatsData.todayPvCount }}</span>-->
-                <!--                  <span-->
-                <!--                    :class="['text-xs', 'ml-2', getGrowthRateClass(visitStatsData.pvGrowthRate)]"-->
-                <!--                  >-->
-                <!--                    <el-icon>-->
-                <!--                      <Top v-if="visitStatsData.pvGrowthRate > 0" />-->
-                <!--                      <Bottom v-else-if="visitStatsData.pvGrowthRate < 0" />-->
-                <!--                    </el-icon>-->
-                <!--                    {{ formatGrowthRate(visitStatsData.pvGrowthRate) }}-->
-                <!--                  </span>-->
-                <!--                </div>-->
+                <div class="flex-y-center">
+                  <span class="text-lg">{{ visitStatsData.todayPvCount }}</span>
+                  <span
+                    :class="['text-xs', 'ml-2', getGrowthRateClass(visitStatsData.pvGrowthRate)]"
+                  >
+                    <el-icon>
+                      <Top v-if="visitStatsData.pvGrowthRate > 0" />
+                      <Bottom v-else-if="visitStatsData.pvGrowthRate < 0" />
+                    </el-icon>
+                    {{ formatGrowthRate(visitStatsData.pvGrowthRate) }}
+                  </span>
+                </div>
                 <svg-icon icon-class="browser" size="2em" />
               </div>
 
               <div class="flex-x-between mt-2 text-sm text-gray">
                 <span>总浏览量</span>
-                <!--                <span>{{ visitStatsData.totalPvCount }}</span>-->
+                <span>{{ visitStatsData.totalPvCount }}</span>
               </div>
             </el-card>
           </template>
@@ -196,7 +196,7 @@
     <el-row :gutter="10" class="mt-5">
       <!-- 访问趋势统计图 -->
       <el-col :xs="24" :span="16">
-        <!--        <VisitTrend id="VisitTrend" width="100%" height="400px" />-->
+        <VisitTrend id="VisitTrend" width="100%" height="400px" />
       </el-col>
       <!-- 通知公告 -->
       <el-col :xs="24" :span="8">
@@ -213,17 +213,19 @@
             </div>
           </template>
 
-          <!--          <el-scrollbar height="400px">-->
-          <!--            <div v-for="(item, index) in notices" :key="index" class="flex-y-center py-4">-->
-          <!--              <DictLabel v-model="item.type" code="notice_type" size="small" />-->
-          <!--              <el-text truncated class="!mx-2 flex-1 !text-xs !text-gray">-->
-          <!--                {{ item.title }}-->
-          <!--              </el-text>-->
-          <!--              <el-link @click="handleOpenNoticeDetail(item.id)">-->
-          <!--                <el-icon class="text-sm"><View /></el-icon>-->
-          <!--              </el-link>-->
-          <!--            </div>-->
-          <!--          </el-scrollbar>-->
+          <el-scrollbar height="400px">
+            <div v-for="(item, index) in notices" :key="index" class="flex-y-center py-4">
+              <DictLabel v-model="item.type" code="notice_type" size="small" />
+              <el-text truncated class="!mx-2 flex-1 !text-xs !text-gray">
+                {{ item.title }}
+              </el-text>
+              <el-link @click="handleOpenNoticeDetail(item.id)">
+                <el-icon class="text-sm">
+                  <View />
+                </el-icon>
+              </el-link>
+            </div>
+          </el-scrollbar>
         </el-card>
       </el-col>
     </el-row>
@@ -240,15 +242,15 @@ defineOptions({
 
 import router from '@/router'
 
-// import LogAPI, { VisitStatsVO } from "@/api/system/log";
-// import NoticeAPI, { NoticePageVO } from "@/api/system/notice";
+import LogAPI, { type VisitStatsVO } from '@/api/log'
+import NoticeAPI, { type NoticePageVO } from '@/api/notice'
 
 import { useUserStore } from '@/store/modules/user'
 import { formatGrowthRate } from '@/utils'
 
 const noticeDetailRef = ref()
 
-// const notices = ref<NoticePageVO[]>([]);
+const notices = ref<NoticePageVO[]>([])
 
 const userStore = useUserStore()
 const date: Date = new Date()
@@ -268,25 +270,25 @@ const greetings = computed(() => {
 })
 
 const visitStatsLoading = ref(true)
-// const visitStatsData = ref<VisitStatsVO>({
-//   todayUvCount: 0,
-//   uvGrowthRate: 0,
-//   totalUvCount: 0,
-//   todayPvCount: 0,
-//   pvGrowthRate: 0,
-//   totalPvCount: 0,
-// });
+const visitStatsData = ref<VisitStatsVO>({
+  todayUvCount: 0,
+  uvGrowthRate: 0,
+  totalUvCount: 0,
+  todayPvCount: 0,
+  pvGrowthRate: 0,
+  totalPvCount: 0,
+})
 
 // 加载访问统计数据
-// const loadVisitStatsData = async () => {
-//   LogAPI.getVisitStats()
-//     .then((data) => {
-//       visitStatsData.value = data;
-//     })
-//     .finally(() => {
-//       visitStatsLoading.value = false;
-//     });
-// };
+const loadVisitStatsData = async () => {
+  LogAPI.getVisitStats()
+    .then((data) => {
+      visitStatsData.value = data
+    })
+    .finally(() => {
+      visitStatsLoading.value = false
+    })
+}
 
 // 根据增长率获取样式
 const getGrowthRateClass = (growthRate?: number): string => {
@@ -303,11 +305,11 @@ const getGrowthRateClass = (growthRate?: number): string => {
   }
 }
 
-// const loadMyNotice = () => {
-//   NoticeAPI.getMyNoticePage({ pageNum: 1, pageSize: 10 }).then((data) => {
-//     notices.value = data.list;
-//   });
-// };
+const loadMyNotice = () => {
+  NoticeAPI.getMyNoticePage({ pageNum: 1, pageSize: 10 }).then((data) => {
+    notices.value = data.list
+  })
+}
 
 // 查看更多
 function handleViewMoreNotice() {
@@ -319,10 +321,10 @@ function handleOpenNoticeDetail(id: string) {
   noticeDetailRef.value.openNotice(id)
 }
 
-// onMounted(() => {
-//   // loadVisitStatsData();
-//   loadMyNotice();
-// });
+onMounted(() => {
+  loadVisitStatsData()
+  loadMyNotice()
+})
 </script>
 
 <style lang="scss" scoped>

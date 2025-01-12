@@ -22,6 +22,8 @@ declare module 'vue' {
     ElCol: typeof import('element-plus/es')['ElCol']
     ElColorPicker: typeof import('element-plus/es')['ElColorPicker']
     ElConfigProvider: typeof import('element-plus/es')['ElConfigProvider']
+    ElDescriptions: typeof import('element-plus/es')['ElDescriptions']
+    ElDescriptionsItem: typeof import('element-plus/es')['ElDescriptionsItem']
     ElDialog: typeof import('element-plus/es')['ElDialog']
     ElDivider: typeof import('element-plus/es')['ElDivider']
     ElDrawer: typeof import('element-plus/es')['ElDrawer']
@@ -37,6 +39,8 @@ declare module 'vue' {
     ElLink: typeof import('element-plus/es')['ElLink']
     ElMenu: typeof import('element-plus/es')['ElMenu']
     ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
+    ElRadioButton: typeof import('element-plus/es')['ElRadioButton']
+    ElRadioGroup: typeof import('element-plus/es')['ElRadioGroup']
     ElRow: typeof import('element-plus/es')['ElRow']
     ElScrollbar: typeof import('element-plus/es')['ElScrollbar']
     ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
@@ -57,6 +61,7 @@ declare module 'vue' {
     MenuSearch: typeof import('./../components/MenuSearch/index.vue')['default']
     NavBar: typeof import('./../layout/components/NavBar/index.vue')['default']
     NavbarRight: typeof import('./../layout/components/NavBar/components/NavbarRight.vue')['default']
+    NoticeDetail: typeof import('./../layout/components/AppMain/notice/NoticeDetail.vue')['default']
     Notification: typeof import('./../layout/components/NavBar/components/Notification.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
@@ -72,5 +77,6 @@ declare module 'vue' {
     TagsView: typeof import('./../layout/components/TagsView/index.vue')['default']
     ThemeColorPicker: typeof import('./../layout/components/Settings/components/ThemeColorPicker.vue')['default']
     UserProfile: typeof import('./../layout/components/NavBar/components/UserProfile.vue')['default']
+    VisitTrend: typeof import('./../layout/components/AppMain/VisitTrend/index.vue')['default']
   }
 }
