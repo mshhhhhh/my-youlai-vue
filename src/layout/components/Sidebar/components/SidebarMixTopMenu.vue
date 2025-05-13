@@ -19,7 +19,7 @@
           </template>
           <span v-if="route.path === '/'">首页</span>
           <span v-else-if="route.meta && route.meta.title" class="ml-1">
-            {{ translateRouteTitle(route.meta.title) }}
+            {{ route.meta.title }}
           </span>
         </template>
       </el-menu-item>
@@ -33,7 +33,6 @@
  */
 import  {type LocationQueryRaw,type RouteRecordRaw } from "vue-router";
 import { usePermissionStore, useAppStore } from "@/store";
-import { translateRouteTitle } from "@/utils/i18n";
 import variables from "@/styles/variables.module.scss";
 
 /**

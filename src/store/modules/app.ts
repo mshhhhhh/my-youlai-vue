@@ -58,23 +58,6 @@ export const useAppStore = defineStore('app', () => {
     device.value = val
   }
 
-  /**
-   * 改变布局大小
-   *
-   * @param val 布局大小 default | small | large
-   */
-  function changeSize(val: string) {
-    size.value = val
-  }
-
-  /**
-   * 切换语言
-   *
-   * @param val
-   */
-  function changeLanguage(val: string) {
-    language.value = val
-  }
 
   /**
    * 混合模式顶部切换
@@ -91,8 +74,6 @@ export const useAppStore = defineStore('app', () => {
     size,
     activeTopMenu,
     toggleDevice,
-    changeSize,
-    changeLanguage,
     toggleSidebar,
     closeSideBar,
     openSideBar,

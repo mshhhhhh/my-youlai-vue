@@ -8,12 +8,6 @@
       <!-- 全屏 -->
       <Fullscreen />
 
-      <!-- 布局大小 -->
-      <SizeSelect />
-
-      <!-- 语言选择 -->
-      <LangSelect />
-
       <!-- 消息通知 -->
       <Notification />
     </template>
