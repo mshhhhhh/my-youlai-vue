@@ -7,10 +7,10 @@
     <template #dropdown>
       <el-dropdown-menu>
         <el-dropdown-item @click="handleOpenUserProfile">
-          {{ t('navbar.profile') }}
+          {{ 'navbar.profile' }}
         </el-dropdown-item>
         <el-dropdown-item divided @click="logout">
-          {{ t('navbar.logout') }}
+          {{ 'navbar.logout' }}
         </el-dropdown-item>
       </el-dropdown-menu>
     </template>
@@ -18,8 +18,6 @@
 </template>
 
 <script setup lang="ts">
-import { useI18n } from 'vue-i18n'
-const {  t } = useI18n();
 defineOptions({
   name: 'UserProfile',
 })

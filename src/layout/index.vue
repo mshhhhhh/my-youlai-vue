@@ -10,34 +10,11 @@
     <!-- 公用侧边栏 -->
     <Sidebar class="sidebar-container" />
 
-    <!-- 混合布局 -->
-    <div v-if="layout === LayoutEnum.MIX" class="mix-container">
-      <div class="mix-container-sidebar">
-        <el-scrollbar>
-          <SidebarMenu :menu-list="mixLeftMenus" :base-path="activeTopMenuPath" />
-        </el-scrollbar>
-        <div class="sidebar-toggle">
-          <hamburger :is-active="appStore.sidebar.opened" @toggle-click="toggleSidebar" />
-        </div>
-      </div>
-
-      <div :class="{ hasTagsView: showTagsView }" class="main-container">
-        <TagsView v-if="showTagsView" />
-        <AppMain />
-        <Settings v-if="defaultSettings.showSettings" />
-        <!-- 返回顶部 -->
-        <el-backtop target=".app-main">
-          <svg-icon icon-class="backtop" size="24px" />
-        </el-backtop>
-      </div>
-    </div>
-
     <!-- 左侧和顶部布局 -->
-    <div v-else :class="{ hasTagsView: showTagsView }" class="main-container">
+    <div :class="{ hasTagsView: showTagsView }" class="main-container">
       <NavBar v-if="layout === LayoutEnum.LEFT" />
       <TagsView v-if="showTagsView" />
       <AppMain />
-      <Settings v-if="defaultSettings.showSettings" />
       <!-- 返回顶部 -->
       <el-backtop target=".app-main">
         <svg-icon icon-class="backtop" size="24px" />
@@ -67,7 +44,6 @@ const isOpenSidebar = computed(() => appStore.sidebar.opened) // 是否打开侧
 const showTagsView = computed(() => settingsStore.tagsView) // 是否显示tagsView
 const layout = computed(() => settingsStore.layout) // 布局模式 left top mix
 const activeTopMenuPath = computed(() => appStore.activeTopMenuPath) // 顶部菜单激活path
-const mixLeftMenus = computed(() => permissionStore.mixLeftMenus) // 混合布局左侧菜单
 
 watch(
   () => activeTopMenuPath.value,

@@ -64,7 +64,6 @@ declare module 'vue' {
     Notification: typeof import('./../layout/components/NavBar/components/Notification.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
-    Settings: typeof import('./../layout/components/Settings/index.vue')['default']
     Sidebar: typeof import('./../layout/components/Sidebar/index.vue')['default']
     SidebarLogo: typeof import('./../layout/components/Sidebar/components/SidebarLogo.vue')['default']
     SidebarMenu: typeof import('./../layout/components/Sidebar/components/SidebarMenu.vue')['default']

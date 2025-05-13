@@ -10,7 +10,6 @@
           inactive-icon="Sunny"
           @change="toggleTheme"
         />
-        <lang-select class="ml-2 cursor-pointer" />
       </div>
     </div>
 
@@ -53,7 +52,7 @@
             <el-input
               ref="username"
               v-model="loginData.username"
-              :placeholder="t('login.username')"
+              :placeholder="'用户名'"
               name="username"
               size="large"
               class="h-[48px]"
@@ -62,7 +61,7 @@
         </el-form-item>
 
         <!-- 密码 -->
-        <el-tooltip :visible="isCapslock" :content="t('login.capsLock')" placement="right">
+        <el-tooltip :visible="isCapslock" :content="'密码'" placement="right">
           <el-form-item prop="password">
             <div class="input-wrapper">
               <el-icon class="mx-2">
@@ -70,7 +69,7 @@
               </el-icon>
               <el-input
                 v-model="loginData.password"
-                :placeholder="t('login.password')"
+                :placeholder="'login.password'"
                 type="password"
                 name="password"
                 size="large"
@@ -92,7 +91,7 @@
               auto-complete="off"
               size="large"
               class="flex-1"
-              :placeholder="t('login.captchaCode')"
+              :placeholder="'login.captchaCode'"
               @keyup.enter="handleLoginSubmit"
             />
 
@@ -102,11 +101,11 @@
 
         <div class="flex-x-between w-full py-1">
           <el-checkbox>
-            {{ t('login.rememberMe') }}
+            {{ 'login.rememberMe' }}
           </el-checkbox>
 
           <el-link type="primary" href="/forget-password">
-            {{ t('login.forgetPassword') }}
+            {{ 'login.forgetPassword' }}
           </el-link>
         </div>
 
@@ -118,12 +117,12 @@
           class="w-full"
           @click.prevent="handleLoginSubmit"
         >
-          {{ t('login.login') }}
+          {{ 'login.login' }}
         </el-button>
 
         <!-- 第三方登录 -->
         <el-divider>
-          <el-text size="small">{{ t('login.otherLoginMethods') }}</el-text>
+          <el-text size="small">{{ 'login.otherLoginMethods' }}</el-text>
         </el-divider>
         <div class="third-party-login">
           <svg-icon icon-class="wechat" class="icon" />
@@ -146,7 +145,6 @@
 
 <script setup lang="ts">
 import { type LocationQuery, useRoute } from 'vue-router'
-import { useI18n } from 'vue-i18n'
 
 import AuthAPI, { type LoginData } from '@/api/auth'
 import router from '@/router'
@@ -163,7 +161,6 @@ const settingsStore = useSettingsStore()
 const dictStore = useDictStore()
 
 const route = useRoute()
-const { t } = useI18n()
 const loginFormRef = ref<FormInstance>()
 
 const isDark = ref(settingsStore.theme === ThemeEnum.DARK) // 是否暗黑模式
@@ -184,18 +181,18 @@ const loginRules = computed(() => {
       {
         required: true,
         trigger: 'blur',
-        message: t('login.message.username.required'),
+        message: 'login.message.username.required',
       },
     ],
     password: [
       {
         required: true,
         trigger: 'blur',
-        message: t('login.message.password.required'),
+        message: 'login.message.password.required',
       },
       {
         min: 6,
-        message: t('login.message.password.min'),
+        message: 'login.message.password.min',
         trigger: 'blur',
       },
     ],
@@ -203,7 +200,7 @@ const loginRules = computed(() => {
       {
         // required: true,
         trigger: 'blur',
-        message: t('login.message.captchaCode.required'),
+        message: 'login.message.captchaCode.required',
       },
     ],
   }

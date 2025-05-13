@@ -37,7 +37,7 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
       }),
       AutoImport({
         // 自动导入 Vue 相关函数，如：ref, reactive, toRef 等
-        imports: ['vue', '@vueuse/core', 'pinia', 'vue-router', 'vue-i18n'],
+        imports: ['vue', '@vueuse/core', 'pinia', 'vue-router'],
 
         resolvers: [
           ElementPlusResolver(),
@@ -124,7 +124,6 @@ export default defineConfig(({ mode }: ConfigEnv): UserConfig => {
         'echarts',
         '@wangeditor/editor',
         '@wangeditor/editor-for-vue',
-        'vue-i18n',
         'path-browserify',
         'element-plus/es/components/form/style/css',
         'element-plus/es/components/form-item/style/css',
