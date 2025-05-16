@@ -33,7 +33,7 @@ export const constantRoutes: RouteRecordRaw[] = [
         path: 'dashboard',
         component: () => import('@/views/dashboard/index.vue'),
         name: 'Dashboard',
-        meta: { title: 'dashboard', icon: 'homepage', affix: true },
+        meta: { title: '首页', icon: 'homepage', affix: true },
       },
     ],
   },

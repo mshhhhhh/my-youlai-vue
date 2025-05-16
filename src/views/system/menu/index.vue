@@ -48,7 +48,7 @@
               </el-icon>
             </template>
             <template v-else-if="scope.row.icon">
-              <div :class="`i-svg:${scope.row.icon}`" />
+              <svg-icon :icon-class="scope.row.icon" />
             </template>
             {{ scope.row.name }}
           </template>
@@ -335,8 +335,8 @@ defineOptions({
   inheritAttrs: false,
 });
 
-import MenuAPI, {type MenuQuery,type MenuForm,type MenuVO } from "@/api/menu";
-import { MenuTypeEnum } from "@/enums/MenuTypeEnum";
+import MenuAPI, {type MenuQuery,type MenuForm,type MenuVO } from "@/api/menu.ts";
+import { MenuTypeEnum } from "@/enums/MenuTypeEnum.ts";
 
 const queryFormRef = ref();
 const menuFormRef = ref();
@@ -356,7 +356,7 @@ const menuOptions = ref<OptionType[]>([]);
 // 初始菜单表单数据
 const initialMenuFormData = ref<MenuForm>({
   id: undefined,
-  parentId: "0",
+  parentId: 0,
   visible: 1,
   sort: 1,
   type: MenuTypeEnum.MENU, // 默认菜单
